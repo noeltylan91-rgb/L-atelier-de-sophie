@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="L’Atelier de Sophie — une boutique de créations et de belles trouvailles choisies avec soin.">
+  <title>L’Atelier de Sophie — Boutique</title>
+  <style>
+    :root { --ink:#28362f; --muted:#69746b; --cream:#f7f4ed; --sage:#dce5d8; --accent:#b86f4d; --white:#fffdf9; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--cream); font-family:Georgia, 'Times New Roman', serif; }
+    a { color:inherit; }
+    .topline { padding:10px 20px; text-align:center; background:var(--ink); color:#fff; font:12px Arial,sans-serif; letter-spacing:.08em; }
+    header { max-width:1100px; margin:auto; padding:24px 28px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { font-size:23px; text-decoration:none; letter-spacing:.02em; }
+    nav { display:flex; gap:24px; font:13px Arial,sans-serif; }
+    nav a { text-decoration:none; }
+    .hero { max-width:1100px; margin:0 auto; padding:38px 28px 76px; display:grid; grid-template-columns:1.04fr .96fr; gap:56px; align-items:center; }
+    .eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:.18em; font:11px Arial,sans-serif; }
+    h1 { margin:18px 0; font-size:clamp(44px,7vw,76px); line-height:1.02; font-weight:normal; }
+    .intro { max-width:440px; color:var(--muted); font:16px/1.8 Arial,sans-serif; }
+    .button { display:inline-block; margin-top:18px; padding:15px 22px; background:var(--ink); color:white; text-decoration:none; font:12px Arial,sans-serif; letter-spacing:.08em; }
+    .hero-art { min-height:420px; display:grid; place-items:center; background:var(--sage); position:relative; overflow:hidden; }
+    .hero-art:before { content:''; width:270px; height:340px; border-radius:48% 48% 8px 8px; background:#c5d2c0; position:absolute; bottom:-62px; right:12%; transform:rotate(8deg); }
+    .hero-art:after { content:'S'; position:relative; z-index:1; color:#f8f5ed; font-size:190px; font-style:italic; }
+    .note { position:absolute; z-index:2; left:22px; bottom:20px; color:var(--ink); font:11px Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; }
+    .section { padding:62px 28px 76px; background:var(--white); text-align:center; }
+    .section h2 { margin:12px 0; font-weight:normal; font-size:38px; }
+    .section p { max-width:560px; margin:0 auto; color:var(--muted); font:15px/1.8 Arial,sans-serif; }
+    .tiles { max-width:1100px; margin:36px auto 0; display:grid; grid-template-columns:repeat(3,1fr); gap:18px; text-align:left; }
+    .tile { min-height:190px; padding:24px; background:var(--cream); display:flex; flex-direction:column; justify-content:flex-end; }
+    .tile:nth-child(2) { background:#eee5dc; } .tile:nth-child(3) { background:#e5e9df; }
+    .tile span { color:var(--accent); font:10px Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; }
+    .tile h3 { margin:10px 0 0; font-size:24px; font-weight:normal; }
+    .about { max-width:900px; margin:auto; padding:74px 28px; text-align:center; }
+    .about h2 { font-size:36px; font-weight:normal; margin:12px 0; }
+    .about p { color:var(--muted); font:15px/1.9 Arial,sans-serif; }
+    footer { padding:26px; background:var(--ink); color:white; text-align:center; font:12px Arial,sans-serif; }
+    @media (max-width:700px) { header { padding:20px; } nav { gap:12px; font-size:11px; } .hero { grid-template-columns:1fr; padding-top:18px; gap:32px; } .hero-art { min-height:300px; } .tiles { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="topline">Bienvenue à L’Atelier de Sophie</div>
+  <header>
+    <a class="brand" href="#accueil">L’Atelier de Sophie</a>
+    <nav aria-label="Navigation"><a href="#boutique">La boutique</a><a href="#histoire">Notre histoire</a></nav>
+  </header>
+  <main id="accueil">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Une boutique à découvrir</div>
+        <h1>De jolies choses,<br>choisies avec cœur.</h1>
+        <p class="intro">Bienvenue dans mon univers. L’Atelier de Sophie rassemble des créations et des trouvailles sélectionnées avec soin, pour apporter un peu de douceur au quotidien.</p>
+        <a class="button" href="#boutique">DÉCOUVRIR LA BOUTIQUE</a>
+      </div>
+      <div class="hero-art" role="img" aria-label="Illustration douce aux tons naturels"><span class="note">Fait avec soin · par Sophie</span></div>
+    </section>
+    <section class="section" id="boutique">
+      <div class="eyebrow">L’univers de Sophie</div>
+      <h2>La boutique prend forme</h2>
+      <p>Une sélection personnelle, pensée pour faire plaisir et se faire plaisir. Les nouveautés arrivent bientôt.</p>
+      <div class="tiles">
+        <article class="tile"><span>À découvrir</span><h3>Les créations</h3></article>
+        <article class="tile"><span>Choisies avec soin</span><h3>Les trouvailles</h3></article>
+        <article class="tile"><span>Pour les belles attentions</span><h3>Les idées cadeaux</h3></article>
+      </div>
+    </section>
+    <section class="about" id="histoire">
+      <div class="eyebrow">Un mot de Sophie</div>
+      <h2>Ravie de vous accueillir</h2>
+      <p>Cette boutique est née de l’envie de partager mes coups de cœur et mes créations. Merci d’être ici au début de cette aventure.</p>
+    </section>
+  </main>
+  <footer>© 2026 L’Atelier de Sophie · Fait avec soin</footer>
+</body>
+</html>
