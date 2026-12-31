@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="L’Atelier de Sophie — une boutique de créations et de belles trouvailles choisies avec soin.">
-  <title>L’Atelier de Sophie — Boutique</title>
+  <meta name="description" content="Découvrez les créations décoratives de L’Atelier de Sophie : mandalas, miroirs et pièces personnalisées.">
+  <title>L’Atelier de Sophie — Créations décoratives</title>
   <style>
     :root { --ink:#28362f; --muted:#69746b; --cream:#f7f4ed; --sage:#dce5d8; --accent:#b86f4d; --white:#fffdf9; }
     * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
     body { margin:0; color:var(--ink); background:var(--cream); font-family:Georgia, 'Times New Roman', serif; }
     a { color:inherit; }
     .topline { padding:10px 20px; text-align:center; background:var(--ink); color:#fff; font:12px Arial,sans-serif; letter-spacing:.08em; }
@@ -18,57 +19,61 @@
     .hero { max-width:1100px; margin:0 auto; padding:38px 28px 76px; display:grid; grid-template-columns:1.04fr .96fr; gap:56px; align-items:center; }
     .eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:.18em; font:11px Arial,sans-serif; }
     h1 { margin:18px 0; font-size:clamp(44px,7vw,76px); line-height:1.02; font-weight:normal; }
-    .intro { max-width:440px; color:var(--muted); font:16px/1.8 Arial,sans-serif; }
+    .intro { max-width:460px; color:var(--muted); font:16px/1.8 Arial,sans-serif; }
     .button { display:inline-block; margin-top:18px; padding:15px 22px; background:var(--ink); color:white; text-decoration:none; font:12px Arial,sans-serif; letter-spacing:.08em; }
-    .hero-art { min-height:420px; display:grid; place-items:center; background:var(--sage); position:relative; overflow:hidden; }
-    .hero-art:before { content:''; width:270px; height:340px; border-radius:48% 48% 8px 8px; background:#c5d2c0; position:absolute; bottom:-62px; right:12%; transform:rotate(8deg); }
-    .hero-art:after { content:'S'; position:relative; z-index:1; color:#f8f5ed; font-size:190px; font-style:italic; }
-    .note { position:absolute; z-index:2; left:22px; bottom:20px; color:var(--ink); font:11px Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; }
+    .hero-art { min-height:420px; overflow:hidden; background:var(--sage); }
+    .hero-art img { display:block; width:100%; height:420px; object-fit:cover; object-position:center 42%; }
     .section { padding:62px 28px 76px; background:var(--white); text-align:center; }
     .section h2 { margin:12px 0; font-weight:normal; font-size:38px; }
-    .section p { max-width:560px; margin:0 auto; color:var(--muted); font:15px/1.8 Arial,sans-serif; }
-    .tiles { max-width:1100px; margin:36px auto 0; display:grid; grid-template-columns:repeat(3,1fr); gap:18px; text-align:left; }
-    .tile { min-height:190px; padding:24px; background:var(--cream); display:flex; flex-direction:column; justify-content:flex-end; }
-    .tile:nth-child(2) { background:#eee5dc; } .tile:nth-child(3) { background:#e5e9df; }
-    .tile span { color:var(--accent); font:10px Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; }
-    .tile h3 { margin:10px 0 0; font-size:24px; font-weight:normal; }
+    .section-lead { max-width:600px; margin:0 auto; color:var(--muted); font:15px/1.8 Arial,sans-serif; }
+    .gallery { max-width:1100px; margin:38px auto 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px 20px; text-align:left; }
+    .card { overflow:hidden; background:var(--cream); }
+    .card img { display:block; width:100%; aspect-ratio:4/4.7; object-fit:cover; background:#e9e5dc; }
+    .card-copy { padding:18px 18px 20px; }
+    .card h3 { margin:0 0 8px; font-size:22px; font-weight:normal; line-height:1.2; }
+    .card p { margin:0; color:var(--muted); font:13px/1.65 Arial,sans-serif; }
     .about { max-width:900px; margin:auto; padding:74px 28px; text-align:center; }
     .about h2 { font-size:36px; font-weight:normal; margin:12px 0; }
     .about p { color:var(--muted); font:15px/1.9 Arial,sans-serif; }
     footer { padding:26px; background:var(--ink); color:white; text-align:center; font:12px Arial,sans-serif; }
-    @media (max-width:700px) { header { padding:20px; } nav { gap:12px; font-size:11px; } .hero { grid-template-columns:1fr; padding-top:18px; gap:32px; } .hero-art { min-height:300px; } .tiles { grid-template-columns:1fr; } }
+    @media (max-width:760px) { header { padding:20px; } nav { gap:14px; font-size:12px; } .hero { grid-template-columns:1fr; padding-top:18px; gap:30px; } .hero-art, .hero-art img { min-height:300px; height:300px; } .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; } .card-copy { padding:14px; } .card h3 { font-size:19px; } }
+    @media (max-width:480px) { .gallery { grid-template-columns:1fr; } .card img { aspect-ratio:4/4.2; } }
   </style>
 </head>
 <body>
   <div class="topline">Bienvenue à L’Atelier de Sophie</div>
   <header>
     <a class="brand" href="#accueil">L’Atelier de Sophie</a>
-    <nav aria-label="Navigation"><a href="#boutique">La boutique</a><a href="#histoire">Notre histoire</a></nav>
+    <nav aria-label="Navigation"><a href="#creations">Les créations</a><a href="#histoire">Notre histoire</a></nav>
   </header>
   <main id="accueil">
     <section class="hero">
       <div>
-        <div class="eyebrow">Une boutique à découvrir</div>
-        <h1>De jolies choses,<br>choisies avec cœur.</h1>
-        <p class="intro">Bienvenue dans mon univers. L’Atelier de Sophie rassemble des créations et des trouvailles sélectionnées avec soin, pour apporter un peu de douceur au quotidien.</p>
-        <a class="button" href="#boutique">DÉCOUVRIR LA BOUTIQUE</a>
+        <div class="eyebrow">Des pièces décorées avec soin</div>
+        <h1>De la couleur,<br>des motifs, du cœur.</h1>
+        <p class="intro">Bienvenue dans l’univers de Sophie : des pièces décoratives aux motifs mandala, des couleurs choisies avec soin et des créations personnalisées.</p>
+        <a class="button" href="#creations">DÉCOUVRIR LES CRÉATIONS</a>
       </div>
-      <div class="hero-art" role="img" aria-label="Illustration douce aux tons naturels"><span class="note">Fait avec soin · par Sophie</span></div>
+      <div class="hero-art"><img src="D66D8537-5C7D-4F34-9615-76FC5A06469D.jpeg" alt="Cadre décoratif coloré avec une photo au centre"></div>
     </section>
-    <section class="section" id="boutique">
+    <section class="section" id="creations">
       <div class="eyebrow">L’univers de Sophie</div>
-      <h2>La boutique prend forme</h2>
-      <p>Une sélection personnelle, pensée pour faire plaisir et se faire plaisir. Les nouveautés arrivent bientôt.</p>
-      <div class="tiles">
-        <article class="tile"><span>À découvrir</span><h3>Les créations</h3></article>
-        <article class="tile"><span>Choisies avec soin</span><h3>Les trouvailles</h3></article>
-        <article class="tile"><span>Pour les belles attentions</span><h3>Les idées cadeaux</h3></article>
+      <h2>Les créations</h2>
+      <p class="section-lead">Quelques pièces décoratives peintes et personnalisées. Chaque motif et chaque détail apportent leur propre caractère.</p>
+      <div class="gallery">
+        <article class="card"><img src="6B49CF8D-4AE0-4669-8454-9D256664A0C0.jpeg" alt="Grand plateau rond décoré d’un mandala noir et blanc" loading="lazy"><div class="card-copy"><h3>Grand plateau mandala noir et blanc</h3><p>Une grande pièce ronde aux motifs floraux détaillés, dans une palette de noir, gris et blanc.</p></div></article>
+        <article class="card"><img src="9834FAB2-F0E5-4071-83C4-78249B3BBA95.jpeg" alt="Miroir rond entouré d’un cadre textile terracotta" loading="lazy"><div class="card-copy"><h3>Miroir au cadre terracotta</h3><p>Un miroir rond habillé d’un encadrement textile chaleureux et généreux.</p></div></article>
+        <article class="card"><img src="D66D8537-5C7D-4F34-9615-76FC5A06469D.jpeg" alt="Cadre photo entouré d’un décor mandala coloré" loading="lazy"><div class="card-copy"><h3>Cadre photo décoré</h3><p>Une photo mise en valeur au centre d’un décor mandala lumineux et coloré.</p></div></article>
+        <article class="card"><img src="00FE913E-3028-43A5-A3FD-0AC8BC613858.jpeg" alt="Décoration murale en forme de cœur aux motifs roses et dorés" loading="lazy"><div class="card-copy"><h3>Cœur mandala rose et doré</h3><p>Une décoration en forme de cœur, ornée de motifs floraux et de détails dorés.</p></div></article>
+        <article class="card"><img src="775D3A09-82C0-4746-9ECF-A13D789D3185.jpeg" alt="Cœur décoratif bleu et vert avec une empreinte de patte" loading="lazy"><div class="card-copy"><h3>Cœur empreinte de patte</h3><p>Une pièce décorative aux tons turquoise et verts, avec une empreinte au centre.</p></div></article>
+        <article class="card"><img src="701E4E0D-955E-4C15-910E-B83DAFA308F4.jpeg" alt="Assiette ronde décorée d’un mandala argenté et noir" loading="lazy"><div class="card-copy"><h3>Assiette mandala argentée</h3><p>Une pièce ronde aux motifs floraux argentés et noirs, présentée sur son chevalet.</p></div></article>
+        <article class="card"><img src="1453F6F1-13BE-45DD-8F3D-7CEF7CDE432D.jpeg" alt="Assiette décorative noire aux motifs mandala rose pâle et blancs" loading="lazy"><div class="card-copy"><h3>Assiette mandala poudré</h3><p>Des motifs délicats rose pâle et blancs sur un fond sombre.</p></div></article>
       </div>
     </section>
     <section class="about" id="histoire">
       <div class="eyebrow">Un mot de Sophie</div>
       <h2>Ravie de vous accueillir</h2>
-      <p>Cette boutique est née de l’envie de partager mes coups de cœur et mes créations. Merci d’être ici au début de cette aventure.</p>
+      <p>Cette boutique est née de l’envie de partager mes créations et mes coups de cœur. Merci d’être ici au début de cette aventure.</p>
     </section>
   </main>
   <footer>© 2026 L’Atelier de Sophie · Fait avec soin</footer>
